@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startupwala – Your Trusted Partner for Startup Legalities</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --blue: #1a6fa3;
+      --blue-dark: #124e76;
+      --blue-light: #e8f4fb;
+      --orange: #f47920;
+      --orange-light: #fff3e8;
+      --green: #3fa84a;
+      --green-light: #eaf7ec;
+      --text: #1a2332;
+      --muted: #5a6a7a;
+      --border: #dde6ee;
+      --white: #ffffff;
+      --bg: #f7fafd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar { background: var(--white); border-bottom: 2px solid var(--blue); position: sticky; top: 0; z-index: 1000; padding: 0.6rem 0; box-shadow: 0 2px 18px rgba(26,111,163,.08); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blue) !important; font-weight: 900; letter-spacing: -0.5px; }
+    .navbar-brand span { color: var(--orange); }
+    .nav-link { font-size: 0.88rem; font-weight: 500; color: var(--text) !important; padding: 0.5rem 0.85rem !important; transition: color .2s; }
+    .nav-link:hover { color: var(--blue) !important; }
+    .navbar .btn-cta { background: var(--orange); color: #fff; border: none; border-radius: 6px; padding: 8px 22px; font-weight: 600; font-size: .88rem; transition: background .2s, transform .15s; }
+    .navbar .btn-cta:hover { background: #d96610; transform: translateY(-1px); }
+    .dropdown-menu { border: 1px solid var(--border); border-radius: 10px; padding: .5rem; box-shadow: 0 8px 28px rgba(0,0,0,.1); min-width: 220px; animation: fadeDown .2s ease; }
+    @keyframes fadeDown { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: translateY(0); } }
+    .dropdown-item { font-size: .85rem; border-radius: 6px; padding: .45rem .85rem; color: var(--text); font-weight: 400; }
+    .dropdown-item:hover { background: var(--blue-light); color: var(--blue); }
+    .dropdown-header-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: .3rem .85rem .1rem; }
+
+    /* ── HERO ── */
+    .hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, #1a8ac4 100%); color: #fff; padding: 90px 0 70px; position: relative; overflow: hidden; }
+    .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:420px; height:420px; border-radius:50%; background: rgba(255,255,255,.05); }
+    .hero::after { content:''; position:absolute; bottom:-60px; left:-60px; width:300px; height:300px; border-radius:50%; background: rgba(244,121,32,.1); }
+    .hero-tag { display:inline-flex; align-items:center; gap:6px; background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:30px; padding:5px 14px; font-size:.8rem; font-weight:500; margin-bottom:20px; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.18; margin-bottom: 18px; font-weight: 900; }
+    .hero h1 em { font-style: normal; color: #ffc96b; }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,.82); max-width: 540px; line-height: 1.7; margin-bottom: 32px; }
+    .hero-pill { display:inline-flex; gap:8px; flex-wrap:wrap; margin-bottom: 40px; }
+    .hero-pill a { background: rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); color:#fff; border-radius:30px; padding:7px 18px; font-size:.82rem; text-decoration:none; transition: background .2s; font-weight:500; }
+    .hero-pill a:hover { background: rgba(255,255,255,.25); }
+    .hero-form-card { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 12px 40px rgba(0,0,0,.18); position: relative; z-index:2; }
+    .hero-form-card h4 { font-size: 1.1rem; color: var(--blue-dark); margin-bottom: 20px; font-family: 'DM Sans',sans-serif; font-weight: 700; }
+    .hero-form-card .form-label { font-size: .82rem; font-weight: 600; color: var(--muted); }
+    .hero-form-card .form-control, .hero-form-card .form-select { border: 1.5px solid var(--border); border-radius: 8px; font-size: .88rem; padding: .55rem .9rem; }
+    .hero-form-card .form-control:focus, .hero-form-card .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,111,163,.12); }
+    .btn-submit { background: linear-gradient(135deg, var(--orange), #e36010); color:#fff; border:none; border-radius:9px; padding:13px; font-weight:700; font-size:.95rem; width:100%; transition: transform .15s, box-shadow .15s; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244,121,32,.35); }
+    .disclaimer-tag { font-size:.72rem; color:var(--muted); text-align:center; margin-top:10px; }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .stat-item { text-align:center; padding: 8px 16px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--blue); display:block; }
+    .stat-label { font-size: .75rem; color: var(--muted); font-weight: 500; }
+
+    /* ── SECTION HEADERS ── */
+    .section-tag { display:inline-block; background: var(--blue-light); color: var(--blue); font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; padding:5px 14px; border-radius:30px; margin-bottom:12px; }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 900; color: var(--text); margin-bottom: 10px; }
+    .section-sub { color: var(--muted); font-size: .98rem; max-width: 540px; margin: 0 auto; line-height:1.7; }
+
+    /* ── SERVICE TABS ── */
+    .services-section { padding: 80px 0; }
+    .svc-tabs .nav-link { border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 22px; font-size: .85rem; font-weight: 600; color: var(--muted); background: var(--white); margin: 0 4px 8px; transition: all .2s; }
+    .svc-tabs .nav-link.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .svc-tabs .nav-link:hover:not(.active) { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .service-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 28px 24px; height: 100%; transition: transform .2s, box-shadow .2s, border-color .2s; position:relative; overflow:hidden; }
+    .service-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--blue); border-radius:14px 0 0 14px; opacity:0; transition: opacity .2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(26,111,163,.12); border-color: var(--blue); }
+    .service-card:hover::before { opacity:1; }
+    .svc-icon { width:48px; height:48px; background: var(--blue-light); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:1.4rem; color: var(--blue); }
+    .service-card h5 { font-family: 'DM Sans',sans-serif; font-size:.97rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+    .service-card p { font-size:.82rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+    .price-tag { display:flex; align-items:center; gap:8px; }
+    .price-tag .price { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; color:var(--blue); }
+    .price-tag .price-label { font-size:.72rem; color:var(--muted); }
+    .btn-svc { display:inline-flex; align-items:center; gap:5px; font-size:.82rem; font-weight:600; color:var(--orange); text-decoration:none; margin-top:12px; transition: gap .2s; }
+    .btn-svc:hover { gap:10px; color:var(--orange); }
+
+    /* ── WHY US ── */
+    .why-section { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); padding: 80px 0; color:#fff; }
+    .why-card { text-align:center; padding: 24px 16px; }
+    .why-icon { width:56px; height:56px; background: rgba(255,255,255,.12); border-radius:14px; display:flex; align-items:center; justify-content:center; margin: 0 auto 14px; font-size:1.5rem; color:#ffc96b; }
+    .why-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:#ffc96b; }
+    .why-label { font-size:.85rem; color:rgba(255,255,255,.75); font-weight:400; line-height:1.4; margin-top:4px; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 80px 0; background: var(--white); }
+    .review-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px 24px; height:100%; position:relative; transition: box-shadow .2s; }
+    .review-card:hover { box-shadow: 0 8px 28px rgba(26,111,163,.1); }
+    .review-card .quote-icon { font-size:2.5rem; color: var(--blue); opacity:.15; position:absolute; top:16px; right:20px; line-height:1; font-family: Georgia, serif; }
+    .review-stars { color: #fbbf24; font-size: .9rem; margin-bottom:12px; }
+    .review-text { font-size:.87rem; color:var(--muted); line-height:1.75; margin-bottom:20px; }
+    .reviewer-name { font-weight:700; font-size:.92rem; color:var(--text); }
+    .reviewer-sub { font-size:.78rem; color:var(--muted); }
+
+    /* ── CLIENTS ── */
+    .clients-section { padding: 60px 0; background: var(--bg); }
+    .client-badge { border: 1.5px solid var(--border); border-radius:10px; padding: 14px 28px; background:#fff; font-size:.85rem; font-weight:600; color:var(--muted); display:inline-block; transition: border-color .2s, color .2s; }
+    .client-badge:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── APP CTA ── */
+    .app-section { background: linear-gradient(135deg, #0d3d5c 0%, var(--blue) 100%); padding: 70px 0; color:#fff; position:relative; overflow:hidden; }
+    .app-section::after { content:''; position:absolute; right:-100px; top:-100px; width:450px; height:450px; border-radius:50%; background:rgba(255,255,255,.04); }
+    .app-badge { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.2); border-radius:10px; padding:10px 20px; color:#fff; text-decoration:none; font-weight:600; font-size:.88rem; margin-right:12px; margin-bottom:10px; transition: background .2s; }
+    .app-badge:hover { background:rgba(255,255,255,.18); color:#fff; }
+
+    /* ── BLOGS ── */
+    .blog-section { padding: 80px 0; background: var(--white); }
+    .blog-card { border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; height:100%; background:#fff; transition: transform .2s, box-shadow .2s; }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.09); }
+    .blog-card-body { padding: 20px; }
+    .blog-card-body h6 { font-family:'DM Sans',sans-serif; font-size:.92rem; font-weight:700; color:var(--text); line-height:1.45; margin-bottom:10px; }
+    .blog-card-img { height:160px; background: linear-gradient(135deg, var(--blue-light), #c8e8f7); display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
+
+    /* ── MEDIA ── */
+    .media-section { padding: 50px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .media-logo { display:inline-flex; align-items:center; justify-content:center; padding: 10px 24px; border: 1.5px solid var(--border); border-radius:8px; background:#fff; font-weight:800; font-style:italic; font-size:.88rem; color:var(--muted); margin:6px; transition: border-color .2s, color .2s; }
+    .media-logo:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── FOOTER ── */
+    footer { background: #0d1f2e; color: rgba(255,255,255,.7); padding: 60px 0 30px; }
+    footer .brand-footer { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#fff; }
+    footer .brand-footer span { color:var(--orange); }
+    footer h6 { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:#fff; margin-bottom:14px; }
+    footer a { font-size:.83rem; color: rgba(255,255,255,.55); text-decoration:none; display:block; margin-bottom:7px; transition:color .2s; }
+    footer a:hover { color: var(--orange); }
+    footer .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 22px; margin-top: 40px; font-size:.8rem; }
+    footer .social-icon { width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,.08); display:inline-flex; align-items:center; justify-content:center; color:#fff; margin-right:8px; font-size:1rem; transition: background .2s; text-decoration:none; }
+    footer .social-icon:hover { background: var(--orange); color:#fff; }
+    .disclaimer-strip { background: #fef3e2; border-top: 3px solid var(--orange); padding: 10px 0; font-size:.78rem; color:#7a4800; text-align:center; }
+
+    /* ── ORANGE ACCENT STRIP ── */
+    .accent-divider { height:4px; background: linear-gradient(90deg, var(--orange) 0%, var(--green) 100%); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal { opacity:0; transform:translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero { padding: 60px 0 50px; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Startup<span>wala</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list fs-4 text-primary"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <!-- Start Business -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Start Business</a>
+          <ul class="dropdown-menu">
+            <li><span class="dropdown-header-label">Register</span></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/private-limited-company-registration.html"><i class="bi bi-building me-2 text-primary"></i>Private Limited Company</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/one-person-company-registration.html"><i class="bi bi-person-badge me-2 text-primary"></i>One Person Company</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/llp-registration.html"><i class="bi bi-people me-2 text-primary"></i>Limited Liability Partnership</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/startup-registration.html"><i class="bi bi-rocket me-2 text-primary"></i>Startup Incorporation</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/startup-india-registration"><i class="bi bi-flag me-2 text-primary"></i>Startup India Services</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/public-limited-company-registration.html"><i class="bi bi-bank me-2 text-primary"></i>Public Limited Company</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/section-8-company-registration.html"><i class="bi bi-heart me-2 text-primary"></i>NGO/Section 8 Company</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/company-name-search.html"><i class="bi bi-search me-2 text-primary"></i>Company Name Search</a></li>
+          </ul>
+        </li>
+        <!-- Protect -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Protect Business</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://www.startupwala.com/trademark-registration-process.html"><i class="bi bi-shield-check me-2 text-success"></i>Trademark Registration</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/trademark-objection.html"><i class="bi bi-reply me-2 text-success"></i>Reply to Trademark Objection</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/trademark-renewal.html"><i class="bi bi-arrow-repeat me-2 text-success"></i>Renew your Trademark</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/trademark-licensing.html"><i class="bi bi-file-earmark-lock me-2 text-success"></i>License your Trademark</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/trademark-assignment.html"><i class="bi bi-tag me-2 text-success"></i>Sell your Trademark</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/copyright-registration.html"><i class="bi bi-c-circle me-2 text-success"></i>Copyright Registration</a></li>
+          </ul>
+        </li>
+        <!-- Manage -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Manage Business</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://www.startupwala.com/roc-compliance.html"><i class="bi bi-clipboard-check me-2 text-warning"></i>Pvt. Ltd. ROC Compliance AMC</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/opc-roc-compliance.html"><i class="bi bi-clipboard-check me-2 text-warning"></i>OPC ROC Compliance AMC</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/llp-roc-compliance.html"><i class="bi bi-clipboard-check me-2 text-warning"></i>LLP ROC Compliance AMC</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/company-annual-roc-return-filing.html"><i class="bi bi-file-text me-2 text-warning"></i>ROC Return Filing – Pvt. Ltd.</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/appointment-of-director.html"><i class="bi bi-person-plus me-2 text-warning"></i>Appointment of Director</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/closure-of-company.html"><i class="bi bi-x-circle me-2 text-danger"></i>Closure of Company</a></li>
+          </ul>
+        </li>
+        <!-- Grow -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Grow Business</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="https://www.startupwala.com/gst-registration.html"><i class="bi bi-receipt me-2 text-info"></i>GST Registration</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/msme-registration.html"><i class="bi bi-award me-2 text-info"></i>MSME / Udyam</a></li>
+            <li><a class="dropdown-item" href="https://www.startupwala.com/iso-certification.html"><i class="bi bi-patch-check me-2 text-info"></i>ISO Certification</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="https://www.startupwala.com/reviews.html">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.startupwala.com/contact-us.html">Contact</a></li>
+      </ul>
+      <a href="#quote" class="btn btn-cta">Get Quote</a>
+    </div>
+  </div>
+</nav>
+<div class="accent-divider"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="hero-tag">
+          <i class="bi bi-star-fill text-warning"></i> India's Most Trusted Startup Legal Partner
+        </div>
+        <h1>Your Trusted Partner for <em>Startup Legalities.</em></h1>
+        <p>We handle your messy legalities and tax filings, so that you worry less and focus more on your dream business.</p>
+        <div class="hero-pill">
+          <a href="https://www.startupwala.com/startup-registration.html">Company Registration</a>
+          <a href="https://www.startupwala.com/roc-compliance.html">ROC Filing</a>
+          <a href="https://www.startupwala.com/gst-registration.html">GST Services</a>
+          <a href="https://www.startupwala.com/trademark-registration-process.html">Trademark</a>
+          <a href="https://www.startupwala.com/msme-registration.html">MSME / Udyam</a>
+          <a href="https://www.startupwala.com/startup-india-registration">Startup India</a>
+          <a href="https://www.startupwala.com/free-21-legal-agreements-for-startups">Free Legal Agreements</a>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="d-flex align-items-center gap-2">
+            <div class="d-flex">
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            </div>
+            <span style="font-size:.88rem; color:rgba(255,255,255,.8)">20,752+ Five Star Reviews</span>
+          </div>
+          <span style="color:rgba(255,255,255,.3)">|</span>
+          <span style="font-size:.88rem; color:rgba(255,255,255,.8)"><i class="bi bi-people-fill me-1"></i>180,000+ Businesses Served</span>
+        </div>
+      </div>
+      <div class="col-lg-5" id="quote">
+        <div class="hero-form-card reveal">
+          <h4><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Get Quote Instantly in a Minute</h4>
+          <div class="mb-3">
+            <label class="form-label">Your Name *</label>
+            <div class="input-group">
+              <select class="form-select" style="max-width:90px;">
+                <option>Mr.</option><option>Ms.</option><option>Mrs.</option>
+              </select>
+              <input type="text" class="form-control" placeholder="Full Name" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mobile Number *</label>
+            <input type="tel" class="form-control" placeholder="+91 98765 43210" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-control" placeholder="you@example.com" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Looking For *</label>
+            <select class="form-select">
+              <option>One Person Company Registration</option>
+              <option>Pvt. Ltd. Registration</option>
+              <option>LLP Registration</option>
+              <option>Trademark Registration</option>
+              <option>GST Registration</option>
+              <option>MSME Registration</option>
+              <option>ISO Certification</option>
+              <option>Other Services</option>
+            </select>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" checked id="whatsapp">
+            <label class="form-check-label" for="whatsapp" style="font-size:.82rem; color:var(--muted)">Get updates through Call & WhatsApp</label>
+          </div>
+          <button class="btn-submit" onclick="handleQuote(this)">GET QUOTE NOW</button>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md stat-item reveal">
+        <span class="stat-num">20,752+</span>
+        <span class="stat-label">Five Star Google Reviews</span>
+      </div>
+      <div class="col-6 col-md stat-item reveal">
+        <span class="stat-num">180,000+</span>
+        <span class="stat-label">Businesses Served Across India</span>
+      </div>
+      <div class="col-6 col-md stat-item reveal">
+        <span class="stat-num">16+</span>
+        <span class="stat-label">Years of Expertise</span>
+      </div>
+      <div class="col-6 col-md stat-item reveal">
+        <span class="stat-num">3,000+</span>
+        <span class="stat-label">Businesses Served Monthly</span>
+      </div>
+      <div class="col-6 col-md stat-item reveal">
+        <span class="stat-num">100+</span>
+        <span class="stat-label">Team Members at Your Service</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">ALL SERVICES</span>
+      <h2 class="section-title">Everything Your Business Needs</h2>
+      <p class="section-sub">From registration to compliance — we've got every stage of your business journey covered.</p>
+    </div>
+    <!-- Tabs -->
+    <ul class="nav svc-tabs justify-content-center mb-5" id="svcTabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-startup">Startup Registration</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-trademark">Trademark & IPR</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-roc">ROC Filing</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-gst">GST Filings</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-grow">Startup India, ISO & MSME</button></li>
+    </ul>
+    <div class="tab-content">
+      <!-- Startup Registration -->
+      <div class="tab-pane fade show active" id="tab-startup">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon"><i class="bi bi-building"></i></div>
+              <h5>Pvt. Ltd. Registration</h5>
+              <p>Private limited company is popular and well known business structure. Enjoys wide options to raise funds through bank loans, angel investors, venture capitalists.</p>
+              <div class="price-tag">
+                <span class="price">₹6,299</span>
+                <span class="price-label">Facilitation Fees</span>
+              </div>
+              <a href="https://www.startupwala.com/private-limited-company-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon"><i class="bi bi-person-badge"></i></div>
+              <h5>OPC Registration</h5>
+              <p>The one person company helps startup entrepreneurs approach angel investors & venture capitalists for funding. Easily convert into multi-shareholder Pvt. Ltd.</p>
+              <div class="price-tag">
+                <span class="price">₹4,799</span>
+                <span class="price-label">Facilitation Fees</span>
+              </div>
+              <a href="https://www.startupwala.com/one-person-company-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon"><i class="bi bi-people"></i></div>
+              <h5>LLP Registration</h5>
+              <p>Limited Liability Partnership is the modern business option for traditional firms operating as a partnership. Lower compliance burden.</p>
+              <div class="price-tag">
+                <span class="price">₹3,499</span>
+                <span class="price-label">Facilitation Fees</span>
+              </div>
+              <a href="https://www.startupwala.com/llp-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Trademark -->
+      <div class="tab-pane fade" id="tab-trademark">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--green-light); color:var(--green)"><i class="bi bi-shield-check"></i></div>
+              <h5>Trademark Registration</h5>
+              <p>Nobody will copy your brand name once it is a registered trademark. Protect your brand identity with expert support.</p>
+              <div class="price-tag"><span class="price">₹998</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/trademark-registration-process.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--green-light); color:var(--green)"><i class="bi bi-c-circle"></i></div>
+              <h5>Copyright Registration</h5>
+              <p>Copyright is an important property of the owner. Copyright protects from copycats and secures your creative work.</p>
+              <div class="price-tag"><span class="price">₹4,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/copyright-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--green-light); color:var(--green)"><i class="bi bi-reply"></i></div>
+              <h5>Reply to Trademark Objection</h5>
+              <p>Professional reply drafting service for trademark objections. Protect your application from being refused.</p>
+              <div class="price-tag"><span class="price-label">Contact for pricing</span></div>
+              <a href="https://www.startupwala.com/trademark-objection.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ROC -->
+      <div class="tab-pane fade" id="tab-roc">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--orange-light); color:var(--orange)"><i class="bi bi-clipboard-check"></i></div>
+              <h5>ROC Return Filing for Pvt. Ltd.</h5>
+              <p>ROC return gives details of changes in the company during the year — must be filed even if no business was done.</p>
+              <div class="price-tag"><span class="price">₹3,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/company-annual-roc-return-filing.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--orange-light); color:var(--orange)"><i class="bi bi-clipboard-data"></i></div>
+              <h5>ROC Return Filing for OPC</h5>
+              <p>Annual ROC return filing for One Person Companies. Stay compliant and avoid penalties.</p>
+              <div class="price-tag"><span class="price">₹2,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/one-person-company-annual-roc-return-filing.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--orange-light); color:var(--orange)"><i class="bi bi-file-earmark-text"></i></div>
+              <h5>LLP ROC Return Filing</h5>
+              <p>ROC Form 11 & Form 8 filing for LLPs. Timely compliance to avoid penalties.</p>
+              <div class="price-tag"><span class="price">₹1,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/llp-annual-roc-return-filing.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- GST -->
+      <div class="tab-pane fade" id="tab-gst">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:#f0f7ff; color:#1a6fa3"><i class="bi bi-receipt"></i></div>
+              <h5>GST Filing</h5>
+              <p>Anyone supplying goods or services to another state, online service providers, and eCommerce sites need GST registration regardless of turnover.</p>
+              <div class="price-tag"><span class="price">₹3,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/gst-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Grow -->
+      <div class="tab-pane fade" id="tab-grow">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--green-light); color:var(--green)"><i class="bi bi-patch-check"></i></div>
+              <h5>ISO Services</h5>
+              <p>ISO helps management achieve customer satisfaction through an international set of requirements to improve business processes.</p>
+              <div class="price-tag"><span class="price">₹4,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/iso-certification.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--green-light); color:var(--green)"><i class="bi bi-award"></i></div>
+              <h5>MSME / Udyam Services</h5>
+              <p>MSME Registration under the MSME Development Act. Get access to government schemes, subsidies, and easier credit.</p>
+              <div class="price-tag"><span class="price">₹1,999</span><span class="price-label">Facilitation Fees</span></div>
+              <a href="https://www.startupwala.com/msme-registration.html" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="service-card">
+              <div class="svc-icon" style="background:var(--orange-light); color:var(--orange)"><i class="bi bi-flag"></i></div>
+              <h5>Startup India Services</h5>
+              <p>Startup India recognition — eligible for 3 years Income Tax exemption, easy funding and loan processing.</p>
+              <div class="price-tag"><span class="price-label" style="color:var(--green); font-weight:700">Probono – Facilitation Consulting</span></div>
+              <a href="https://www.startupwala.com/startup-india-registration" class="btn-svc">GET STARTED <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY STARTUPWALA -->
+<section class="why-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag" style="background:rgba(255,255,255,.15); color:#fff;">WHY STARTUPWALA</span>
+      <h2 class="section-title" style="color:#fff;">Numbers That Speak for Themselves</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-trophy"></i></div>
+          <div class="why-num">Forbes</div>
+          <div class="why-label">Modern India Game Changer 2020 List</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-star-fill"></i></div>
+          <div class="why-num">20,752+</div>
+          <div class="why-label">Five Star Google Reviews</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-people-fill"></i></div>
+          <div class="why-num">180,000+</div>
+          <div class="why-label">Businesses Served Across India</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div class="why-num">Record</div>
+          <div class="why-label">of Highest Company & Trademark Support</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-calendar-check"></i></div>
+          <div class="why-num">16+</div>
+          <div class="why-label">Years of Business-Centric Expertise</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-clock-history"></i></div>
+          <div class="why-num">3,000+</div>
+          <div class="why-label">Businesses Served Every Month</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-person-check-fill"></i></div>
+          <div class="why-num">100+</div>
+          <div class="why-label">Team Members at Your Service</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="bi bi-phone-fill"></i></div>
+          <div class="why-num">Best</div>
+          <div class="why-label">Mobile App Convenience – Ranked #1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">CLIENT REVIEWS</span>
+      <h2 class="section-title">180,000+ Startups Trust Us</h2>
+      <p class="section-sub">Real words from real founders across India.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="review-card">
+          <div class="quote-icon">"</div>
+          <div class="review-stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+          <p class="review-text">The service I got from them was marvelous. These guys are so professional — execution was first class. Finished before the committed time and pricing is absolutely affordable.</p>
+          <div class="reviewer-name">Mr. Bikash Garabadau</div>
+          <div class="reviewer-sub">Founder, Cosmo Trade · Bhubaneswar, Odisha</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="review-card">
+          <div class="quote-icon">"</div>
+          <div class="review-stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+          <p class="review-text">Wonderful experience with Startupwala Group during OPC registration. Queries addressed instantly through mails and calls — follow-up was just fantastic.</p>
+          <div class="reviewer-name">Mr. Rakesh Gupta</div>
+          <div class="reviewer-sub">CEO, Appiuss Software Pvt. Ltd. · Mumbai</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="review-card">
+          <div class="quote-icon">"</div>
+          <div class="review-stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+          <p class="review-text">STARTUPWALA has changed my view. Experience was like sitting at home and ordering home delivery. Employees are very knowledgeable and customer service is outstanding.</p>
+          <div class="reviewer-name">Mr. Nikhil Jhunjhunwala</div>
+          <div class="reviewer-sub">Beatsandbeard Online Services · Bangalore</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="review-card">
+          <div class="quote-icon">"</div>
+          <div class="review-stars">★★★★★ <span style="color:var(--muted)">4.8</span></div>
+          <p class="review-text">Extremely delighted with services for our GeoEi's trademark registration. Right from legal processing to queries until execution — outstanding. You can rely on them.</p>
+          <div class="reviewer-name">Mr. Manoj Kumar</div>
+          <div class="reviewer-sub">Founder, Geo Eco-Initiative India · Delhi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVERSE CLIENTS -->
+<section class="clients-section">
+  <div class="container text-center">
+    <span class="section-tag">OUR DIVERSE RANGE OF CLIENTS</span>
+    <h2 class="section-title mb-4">Trusted by Every Business Type</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-3">
+      <div class="client-badge"><i class="bi bi-rocket-fill me-2 text-primary"></i>New Age Startups</div>
+      <div class="client-badge"><i class="bi bi-building-fill me-2 text-warning"></i>Giant Corporations</div>
+      <div class="client-badge"><i class="bi bi-globe me-2 text-success"></i>Public Organisations</div>
+      <div class="client-badge"><i class="bi bi-shop me-2 text-info"></i>SMEs & MSMEs</div>
+      <div class="client-badge"><i class="bi bi-person-fill me-2 text-danger"></i>Individual Entrepreneurs</div>
+    </div>
+  </div>
+</section>
+
+<!-- APP CTA -->
+<section class="app-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="section-tag" style="background:rgba(255,255,255,.15); color:#fff;">LEGAL IN YOUR POCKET ™</span>
+        <h2 class="section-title mt-2" style="color:#fff;">Consult on the Go.</h2>
+        <p style="color:rgba(255,255,255,.75); font-size:1rem; max-width:480px; line-height:1.7; margin-bottom:24px;">Now keep your Startup close to your heart. Ranked <strong>#1 mobile app</strong> in business category. Download & Get Free 21 Legal Agreements.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.startupwala" class="app-badge">
+          <i class="bi bi-google-play fs-5"></i> Google Play
+        </a>
+        <a href="https://itunes.apple.com/in/app/startupwala/id1457871112?mt=8" class="app-badge">
+          <i class="bi bi-apple fs-5"></i> App Store
+        </a>
+      </div>
+      <div class="col-lg-5 text-center">
+        <div style="background:rgba(255,255,255,.08); border-radius:20px; padding:36px; border:1.5px solid rgba(255,255,255,.15);">
+          <i class="bi bi-phone-fill" style="font-size:4rem; color:#ffc96b;"></i>
+          <p class="mt-3 mb-0" style="color:rgba(255,255,255,.7); font-size:.9rem;">Trusted by 180,000+ businesses.<br>Available on iOS & Android.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">BLOG & RESOURCES</span>
+      <h2 class="section-title">Get Inspired, Enlightened & Empowered</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-card-img"><i class="bi bi-building" style="color:var(--blue)"></i></div>
+          <div class="blog-card-body">
+            <h6><a href="https://www.startupwala.com/company-registration-in-india" style="text-decoration:none; color:var(--text)">Company Registration – The Ultimate Step by Step Guide For India</a></h6>
+            <a href="https://www.startupwala.com/company-registration-in-india" class="btn-svc">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-card-img"><i class="bi bi-person-badge" style="color:var(--orange)"></i></div>
+          <div class="blog-card-body">
+            <h6><a href="https://www.startupwala.com/post-incorporation-compliances-for-opc-company" style="text-decoration:none; color:var(--text)">12 Must Do Post Registration Compliance for your OPC</a></h6>
+            <a href="https://www.startupwala.com/post-incorporation-compliances-for-opc-company" class="btn-svc">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-card-img"><i class="bi bi-shield-check" style="color:var(--green)"></i></div>
+          <div class="blog-card-body">
+            <h6><a href="https://www.startupwala.com/trademark-registration" style="text-decoration:none; color:var(--text)">Trademark Registration – The Ultimate Step by Step Guide</a></h6>
+            <a href="https://www.startupwala.com/trademark-registration" class="btn-svc">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-card-img"><i class="bi bi-lightbulb-fill" style="color:#fbbf24"></i></div>
+          <div class="blog-card-body">
+            <h6><a href="https://www.startupwala.com/7-things-bala-nadar-wants-startups-to-know" style="text-decoration:none; color:var(--text)">7 Things Bala Nadar Wants Startups to Know in 2019</a></h6>
+            <a href="https://www.startupwala.com/7-things-bala-nadar-wants-startups-to-know" class="btn-svc">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="blog-card">
+          <div class="blog-card-img"><i class="bi bi-file-earmark-text-fill" style="color:var(--blue)"></i></div>
+          <div class="blog-card-body">
+            <h6><a href="https://www.startupwala.com/free-21-legal-agreements-for-startups" style="text-decoration:none; color:var(--text)">How to Get 21 Legal Agreements Free for Your Startup in 2 Minutes [Infographic]</a></h6>
+            <a href="https://www.startupwala.com/free-21-legal-agreements-for-startups" class="btn-svc">Read More <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED IN -->
+<section class="media-section">
+  <div class="container text-center">
+    <span class="section-tag">FEATURED & PRAISED IN</span>
+    <div class="mt-4 d-flex flex-wrap justify-content-center">
+      <span class="media-logo">Forbes</span>
+      <span class="media-logo">The Economic Times</span>
+      <span class="media-logo">Business Standard</span>
+      <span class="media-logo">Sakal Times</span>
+      <span class="media-logo">Tracxn Blog</span>
+      <span class="media-logo">iamwire</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="brand-footer mb-3">Startup<span>wala</span></div>
+        <p style="font-size:.85rem; color:rgba(255,255,255,.5); line-height:1.7; max-width:300px;">Startupwala supports busy Entrepreneurs to handle their messy Startup Legalities and Tax filings, so that they worry less and focus more on their dream business.</p>
+        <div class="mt-3">
+          <a href="https://play.google.com/store/apps/details?id=com.startupwala" class="app-badge mb-2" style="font-size:.8rem; padding:8px 14px;">
+            <i class="bi bi-google-play"></i> Google Play
+          </a>
+          <a href="https://itunes.apple.com/in/app/startupwala/id1457871112?mt=8" class="app-badge" style="font-size:.8rem; padding:8px 14px;">
+            <i class="bi bi-apple"></i> App Store
+          </a>
+        </div>
+        <div class="mt-3">
+          <a href="https://www.facebook.com/Startupwala" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.youtube.com/channel/UCHAj8U8RS_ES2KIdpcvU2ng" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="https://twitter.com/Startupwala" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.linkedin.com/company/startupwala" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6>START</h6>
+        <a href="https://www.startupwala.com/private-limited-company-registration.html">Private Limited Company</a>
+        <a href="https://www.startupwala.com/one-person-company-registration.html">One Person Company</a>
+        <a href="https://www.startupwala.com/llp-registration.html">Ltd. Liability Partnership</a>
+        <a href="https://www.startupwala.com/company-name-search.html">Company Name Search</a>
+        <a href="https://www.startupwala.com/startup-india-registration">Startup India Services</a>
+        <a href="https://www.startupwala.com/public-limited-company-registration.html">Public Limited Company</a>
+        <a href="https://www.startupwala.com/section-8-company-registration.html">NGO/Section 8 Company</a>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6>PROTECT</h6>
+        <a href="https://www.startupwala.com/trademark-registration-process.html">Trademark Registration</a>
+        <a href="https://www.startupwala.com/trademark-objection.html">Trademark Objection</a>
+        <a href="https://www.startupwala.com/trademark-renewal.html">Trademark Renewal</a>
+        <a href="https://www.startupwala.com/trademark-licensing.html">Trademark License</a>
+        <a href="https://www.startupwala.com/trademark-assignment.html">Sell Trademark</a>
+        <a href="https://www.startupwala.com/copyright-registration.html">Copyright Registration</a>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6>MANAGE</h6>
+        <a href="https://www.startupwala.com/roc-compliance.html">Pvt. Ltd. Compliance AMC</a>
+        <a href="https://www.startupwala.com/opc-roc-compliance.html">OPC Compliance AMC</a>
+        <a href="https://www.startupwala.com/llp-roc-compliance.html">LLP Compliance AMC</a>
+        <a href="https://www.startupwala.com/dir3-din-kyc">DIR3 DIN KYC Filing</a>
+        <a href="https://www.startupwala.com/appointment-of-director.html">Appointment of Director</a>
+        <a href="https://www.startupwala.com/closure-of-company.html">Closure of Company</a>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6>GROW</h6>
+        <a href="https://www.startupwala.com/gst-registration.html">GST Filings</a>
+        <a href="https://www.startupwala.com/msme-registration.html">MSME / Udyam</a>
+        <a href="https://www.startupwala.com/iso-certification.html">ISO Certification</a>
+        <h6 class="mt-3">COMPANY</h6>
+        <a href="https://www.startupwala.com/">Home</a>
+        <a href="https://www.startupwala.com/about-us.html">About</a>
+        <a href="https://www.startupwala.com/blog">Blog</a>
+        <a href="https://www.startupwala.com/reviews.html">Reviews</a>
+        <a href="https://www.startupwala.com/careers.html">Careers</a>
+        <a href="https://www.startupwala.com/contact-us.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6">© Startupwala Pvt. Ltd. All rights reserved.</div>
+        <div class="col-md-6 text-md-end d-flex gap-3 justify-content-md-end flex-wrap mt-2 mt-md-0">
+          <a href="https://www.startupwala.com/privacy-policy.html">Privacy</a>
+          <a href="https://www.startupwala.com/refund-policy.html">Refund</a>
+          <a href="https://www.startupwala.com/terms-of-use.html">Terms of Use</a>
+          <a href="https://www.startupwala.com/disclaimer.html">Disclaimer</a>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-12" style="font-size:.75rem; color:rgba(255,255,255,.3); line-height:1.6;">
+          Startupwala is a private entity providing legal tech process facilitation. Registrations are issued solely by the respective Government authorities. The content on this website is for general informational purposes only and does NOT constitute legal, tax, accounting, secretarial or professional advice. Startupwala is NOT a law firm, CA firm, CS firm, trademark agent, or representative of any government authority.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Quote form
+  function handleQuote(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'PLEASE WAIT...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ SUBMITTED! We\'ll call you soon.';
+      btn.style.background = 'linear-gradient(135deg, #3fa84a, #2d8a3b)';
+    }, 1500);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
